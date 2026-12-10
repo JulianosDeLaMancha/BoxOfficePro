@@ -1,0 +1,43 @@
+query OngoingMovieList($start: String!, $end: String!, $ticketTarget: BoliveStatsTicketTargetEnum!, $countryCode: String!, $locale: String, $first: Int, $circuitIds: [GraphQLChainGlobalId], $countryCodes: [String], $marketIds: [GraphQLDmaGlobalId], $customMarketIds: [GraphQLCustomMarketGlobalId], $studioIds: [GraphQLStudioGlobalId], $theaterIds: [GraphQLTheaterGlobalId], $attributesTags: [String], $audioVersion: GraphQlBoliveAudioVersionEnum) {
+  viewer {
+    bolive {
+      stats(range: {start: $start, end: $end}, filters: {circuitIds: $circuitIds, countryCodes: $countryCodes, marketIds: $marketIds, customMarketIds: $customMarketIds, studioIds: $studioIds, theaterIds: $theaterIds, attributesTags: $attributesTags, audioVersion: $audioVersion}, first: $first, metrics: [TICKET_COUNT, THEATER_COUNT], sortings: [{property: TICKET_COUNT, direction: DESC}], ticketTarget: $ticketTarget, type: MOVIE) {
+        fullCount
+        edges {
+          node {
+            ... on BoliveStatsMovie {
+              movie {
+                id
+                title
+                poster
+                releases(country: $countryCode, sortBy: "date", sortDirection: DESC) {
+                  edges {
+                    node {
+                      id
+                      date
+                      type
+                    }
+                  }
+                }
+                localizedMovies(locale: $locale, first: 1) {
+                  edges {
+                    node {
+                      id
+                      title
+                      poster
+                    }
+                  }
+                }
+              }
+              topShowtimeSlots
+              forecastMultiplier
+              stats {
+                ...BoliveTicketMetrics
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

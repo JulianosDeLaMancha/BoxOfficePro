@@ -1,0 +1,22 @@
+fragment BoliveTicketMetrics on BoliveStatsMetricsTicket {
+  local {
+    value
+    amount {
+      value
+      currency
+    }
+    rank
+    share
+    averageTicketPrice
+  }
+  context {
+    value
+    amount {
+      value
+      currency
+    }
+    rank
+    share
+    averageTicketPrice
+  }
+}

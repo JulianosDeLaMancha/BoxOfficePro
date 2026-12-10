@@ -1,0 +1,25 @@
+query TheaterShowtimeList($theaterId: GraphQLTheaterGlobalId!, $from: String!, $to: String!, $movieId: GlobalID, $locale: String!) {
+  viewer {
+    theater(id: $theaterId) {
+      dataapiShowtimes(from: $from, to: $to, first: 9999, movieId: $movieId, locale: $locale) {
+        edges {
+          node {
+            id: uid
+            internalId
+            startsAt
+            attributes
+            movie {
+              id
+              title
+              localizedTitle
+            }
+            customMovie {
+              id
+              title
+            }
+          }
+        }
+      }
+    }
+  }
+}

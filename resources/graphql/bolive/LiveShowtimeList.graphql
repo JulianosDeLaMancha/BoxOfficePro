@@ -1,0 +1,29 @@
+query LiveShowtimeList($theaterId: GraphQLTheaterGlobalId!, $movieId: GraphQLNewMovieGlobalId!, $start: String!, $end: String!) {
+  viewer {
+    bolive {
+      showtimes(range: {start: $start, end: $end}, movieId: $movieId, theaterId: $theaterId, timeGranularity: DAYS) {
+        total {
+          value
+          amount {
+            value
+            currency
+          }
+        }
+        edges {
+          node {
+            startTime
+            value
+            attributes {
+              tag
+              translation
+            }
+            amount {
+              value
+              currency
+            }
+          }
+        }
+      }
+    }
+  }
+}

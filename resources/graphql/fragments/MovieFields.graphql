@@ -1,0 +1,53 @@
+fragment MovieFields on NewMovie {
+  id
+  rawId
+  title
+  poster
+  runtime
+  externalId {
+    cinemasource
+  }
+  nationality {
+    id
+    name
+  }
+  genres {
+    id
+    tag
+  }
+  mainRelease(country: $countryCode) {
+    id
+    date
+    status
+    studio {
+      id
+      name
+    }
+  }
+  actors: casting(activity: ACTOR, first: $castingCount, sortBy: "rank", sortDirection: ASC) {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+  directors: casting(activity: DIRECTOR, first: $castingCount, sortBy: "rank", sortDirection: ASC) {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+  localizedMovies(locale: $locale, first: 1) {
+    edges {
+      node {
+        id
+        title
+        poster
+        synopsis
+      }
+    }
+  }
+}

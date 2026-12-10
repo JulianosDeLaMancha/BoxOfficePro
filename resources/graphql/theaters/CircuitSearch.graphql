@@ -1,0 +1,16 @@
+query CircuitSearch($first: Int, $query: String, $countryCode: String) {
+  viewer {
+    search(country: $countryCode, first: $first, query: $query, types: [CHAIN]) {
+      edges {
+        node {
+          ... on ChainSearchResult {
+            chain {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}

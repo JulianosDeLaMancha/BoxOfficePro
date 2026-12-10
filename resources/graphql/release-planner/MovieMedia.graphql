@@ -1,0 +1,26 @@
+query MovieMedia($movieId: GraphQLNewMovieGlobalId!, $locale: String!) {
+  viewer {
+    movie: newMovie(id: $movieId) {
+      id
+      title
+      poster
+      localizedMovies(locale: $locale, first: 1) {
+        edges {
+          node {
+            id
+            title
+            poster
+            trailer
+            videos {
+              id
+              title
+              poster
+              file
+              duration
+            }
+          }
+        }
+      }
+    }
+  }
+}

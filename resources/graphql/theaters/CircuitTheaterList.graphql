@@ -1,0 +1,11 @@
+query CircuitTheaterList($circuitId: GraphQLChainGlobalId) {
+  viewer {
+    theaters(first: 3000, chainId: $circuitId) {
+      edges {
+        node {
+          ...TheaterFields
+        }
+      }
+    }
+  }
+}

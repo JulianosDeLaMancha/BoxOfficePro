@@ -1,0 +1,7 @@
+query Movie($movieId: GraphQLNewMovieGlobalId!, $countryCode: String!, $locale: String, $castingCount: Int) {
+  viewer {
+    movie: newMovie(id: $movieId) {
+      ...MovieFields
+    }
+  }
+}

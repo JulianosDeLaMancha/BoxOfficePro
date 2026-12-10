@@ -1,0 +1,15 @@
+query TheaterSearch($first: Int!, $query: String) {
+  viewer {
+    search(first: $first, query: $query, types: [THEATER]) {
+      edges {
+        node {
+          ... on TheaterSearchResult {
+            theater {
+              ...TheaterFields
+            }
+          }
+        }
+      }
+    }
+  }
+}

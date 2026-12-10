@@ -1,0 +1,36 @@
+query TicketsTimeSeries($start: String!, $end: String!, $ticketTarget: BoliveStatsTicketTargetEnum!, $type: BoliveStatsTypeEnum!, $timeGranularity: BoliveStatsTimeGranularityEnum, $circuitIds: [GraphQLChainGlobalId], $countryCodes: [String], $marketIds: [GraphQLDmaGlobalId], $customMarketIds: [GraphQLCustomMarketGlobalId], $movieIds: [GraphQLNewMovieGlobalId], $studioIds: [GraphQLStudioGlobalId], $theaterIds: [GraphQLTheaterGlobalId], $attributesTags: [String], $audioVersion: GraphQlBoliveAudioVersionEnum) {
+  viewer {
+    bolive {
+      stats(range: {start: $start, end: $end}, first: 9999, filters: {circuitIds: $circuitIds, countryCodes: $countryCodes, marketIds: $marketIds, customMarketIds: $customMarketIds, movieIds: $movieIds, studioIds: $studioIds, theaterIds: $theaterIds, attributesTags: $attributesTags, audioVersion: $audioVersion}, metrics: [TICKET_COUNT, THEATER_COUNT], ticketTarget: $ticketTarget, timeGranularity: $timeGranularity, type: $type) {
+        edges {
+          node {
+            __typename
+            ... on BoliveStatsMovie {
+              forecastMultiplier
+              stats {
+                ...BoliveTicketMetrics
+              }
+            }
+          }
+        }
+        total {
+          ranges {
+            start
+            end
+            stats {
+              ... on BoliveStatsTotalMetricsTicket {
+                local
+                context
+                localAmount {
+                  value
+                  currency
+                }
+                averageTicketPrice
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+query MovieSearch($first: Int!, $query: String!, $countryCode: String!, $locale: String, $castingCount: Int) {
+  viewer {
+    search(first: $first, query: $query, types: [MOVIE], options: {MOVIE: {orderBy: RELEASE_COUNTRY, country: $countryCode, perfectMatch: true}}) {
+      edges {
+        node {
+          ... on MovieSearchResult {
+            movie {
+              ...MovieFields
+            }
+          }
+        }
+      }
+    }
+  }
+}

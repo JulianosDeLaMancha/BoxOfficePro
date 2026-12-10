@@ -1,0 +1,40 @@
+{
+    "name": "xylis/boxoffice-pro",
+    "description": "PHP client and Symfony bundle for the BoxOffice (app.boxoffice.com) GraphQL API",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Xylis\\BoxOfficePro\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Xylis\\BoxOfficePro\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "psr/cache": "^3.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0"
+    },
+    "suggest": {
+        "symfony/http-client": "PSR-18 client through Symfony\\Component\\HttpClient\\Psr18Client",
+        "nyholm/psr7": "PSR-17 factories required by Psr18Client",
+        "symfony/framework-bundle": "For BoxOfficeProBundle (^7.4 || ^8.0)"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5",
+        "symfony/cache": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/http-client": "^7.4 || ^8.0"
+    }
+}

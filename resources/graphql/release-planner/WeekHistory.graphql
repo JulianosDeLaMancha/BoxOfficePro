@@ -1,0 +1,36 @@
+query WeekHistory($week: Int!, $startYear: Int!, $stopYear: Int!, $movieCount: Int, $countryCode: String!, $locale: String!) {
+  viewer {
+    boxOfficeHistory(nbMovies: $movieCount, startYear: $startYear, stopYear: $stopYear, week: $week) {
+      year
+      sum
+      movies {
+        boxOffice
+        movie {
+          id
+          title
+          flattenedGenre
+          genres {
+            id
+            tag
+          }
+          mainRelease(country: $countryCode) {
+            id
+            date
+            studio {
+              id
+              name
+            }
+          }
+          localizedMovies(locale: $locale, first: 1) {
+            edges {
+              node {
+                id
+                title
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

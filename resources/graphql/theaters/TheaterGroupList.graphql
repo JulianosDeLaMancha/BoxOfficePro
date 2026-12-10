@@ -1,0 +1,13 @@
+query TheaterGroupList($companyId: GraphQLChainGlobalId) {
+  viewer {
+    theaterGroups(first: 9999, filters: {companyId: $companyId, type: CUSTOM_TYPE}) {
+      edges {
+        node {
+          id
+          name
+          state
+        }
+      }
+    }
+  }
+}

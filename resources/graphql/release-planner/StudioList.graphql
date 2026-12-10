@@ -1,0 +1,11 @@
+query StudioList($countryCode: String!) {
+  viewer {
+    calendar(country: $countryCode) {
+      studiosColumns {
+        id
+        name
+        poster
+      }
+    }
+  }
+}

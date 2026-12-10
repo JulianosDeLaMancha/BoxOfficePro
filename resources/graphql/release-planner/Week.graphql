@@ -1,0 +1,76 @@
+query Week($from: String!, $to: String!, $countryCode: String!, $locale: String!, $studioId: StudioGlobalID) {
+  viewer {
+    calendar(country: $countryCode) {
+      releaseDays(from: $from, to: $to, studioId: $studioId) {
+        ... on ReleaseDay {
+          date
+          releases {
+            ... on CalendarMovieRelease {
+              movieRelease {
+                id
+                date
+                status
+                flattenedType
+                certificate
+                opening {
+                  actual
+                  estimate
+                }
+                studio {
+                  id
+                  name
+                }
+                movie {
+                  id
+                  title
+                  flattenedGenre
+                  poster
+                  runtime
+                  mainRelease(country: $countryCode) {
+                    id
+                    advisory
+                    visaNumber
+                  }
+                  localizedMovies(locale: $locale, first: 1) {
+                    edges {
+                      node {
+                        id
+                        title
+                        poster
+                        synopsis
+                      }
+                    }
+                  }
+                  actors: casting(first: 3, activity: ACTOR, sortDirection: ASC) {
+                    edges {
+                      node {
+                        id
+                        name
+                      }
+                    }
+                  }
+                  directors: casting(first: 3, activity: DIRECTOR, sortDirection: ASC) {
+                    edges {
+                      node {
+                        id
+                        name
+                      }
+                    }
+                  }
+                  genres {
+                    id
+                    tag
+                  }
+                  nationality {
+                    id
+                    iso31661A3
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

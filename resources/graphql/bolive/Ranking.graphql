@@ -1,0 +1,54 @@
+query Ranking($start: String!, $end: String!, $ticketTarget: BoliveStatsTicketTargetEnum!, $locale: String, $circuitIds: [GraphQLChainGlobalId], $countryCodes: [String], $marketIds: [GraphQLDmaGlobalId], $customMarketIds: [GraphQLCustomMarketGlobalId], $movieIds: [GraphQLNewMovieGlobalId], $studioIds: [GraphQLStudioGlobalId], $theaterIds: [GraphQLTheaterGlobalId], $attributesTags: [String], $audioVersion: GraphQlBoliveAudioVersionEnum) {
+  viewer {
+    bolive {
+      stats(range: {start: $start, end: $end}, filters: {circuitIds: $circuitIds, countryCodes: $countryCodes, marketIds: $marketIds, customMarketIds: $customMarketIds, movieIds: $movieIds, studioIds: $studioIds, theaterIds: $theaterIds, attributesTags: $attributesTags, audioVersion: $audioVersion}, metrics: [TICKET_COUNT, THEATER_COUNT], sortings: [{property: TICKET_COUNT, direction: DESC}], ticketTarget: $ticketTarget, type: MOVIE) {
+        total {
+          stats {
+            __typename
+            ... on BoliveStatsTotalMetricsTicket {
+              local
+              context
+            }
+            ... on BoliveStatsTotalMetricsTheater {
+              local
+              context
+            }
+          }
+        }
+        edges {
+          node {
+            ... on BoliveStatsMovie {
+              movie {
+                id
+                title
+                poster
+                localizedMovies(locale: $locale, first: 1) {
+                  edges {
+                    node {
+                      id
+                      title
+                      poster
+                    }
+                  }
+                }
+              }
+              stats {
+                __typename
+                ... on BoliveStatsMetricsTicket {
+                  local {
+                    rank
+                    share
+                  }
+                  context {
+                    rank
+                    share
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

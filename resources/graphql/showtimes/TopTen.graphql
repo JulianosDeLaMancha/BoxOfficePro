@@ -1,0 +1,31 @@
+query TopTen($countryCode: String, $startDate: Date!, $endDate: Date!) {
+  viewer {
+    showtimesTopTen(startDate: $startDate, endDate: $endDate, country: $countryCode) {
+      id
+      rank
+      rankEvolution
+      new
+      movie {
+        id
+        title
+        releaseDate
+        studio {
+          id
+          name
+        }
+      }
+      boxoffice {
+        value
+      }
+      showtimes {
+        value
+        shares
+        evolution
+      }
+      theaters {
+        value
+      }
+      averageShowtimesPerTheater
+    }
+  }
+}

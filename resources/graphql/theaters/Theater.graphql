@@ -1,0 +1,7 @@
+query Theater($theaterId: GraphQLTheaterGlobalId) {
+  viewer {
+    theater(id: $theaterId) {
+      ...TheaterFields
+    }
+  }
+}

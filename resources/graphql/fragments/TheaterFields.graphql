@@ -1,0 +1,19 @@
+fragment TheaterFields on Theater {
+  id
+  name
+  timezone
+  address {
+    address
+    city
+    state
+    zip
+  }
+  localization {
+    code
+    name
+    country {
+      id
+      name
+    }
+  }
+}
