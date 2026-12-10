@@ -59,6 +59,27 @@ box_office_pro:
 
 `BoxOfficeClient` and the helpers are then autowirable.
 
+### Command-line examples
+
+`examples/` holds a script per helper class, plus `client.php` for any GraphQL document.
+They run from a clone with the dev dependencies installed, and print JSON.
+They take the same variables as the live suite:
+`BOXOFFICE_EMAIL` and `BOXOFFICE_PASSWORD`, with the token kept in `var/cache/examples` between runs, or `BOXOFFICE_TOKEN`.
+
+```bash
+export BOXOFFICE_TOKEN=$(cat /path/to/token)
+
+examples/client.php viewer
+examples/theaters.php search Lyon
+examples/showtimes.php theater VGhlYXRlcjpQNDgzNw== today '+2 days'
+examples/release-planner.php week | jq -r '.[].releaseList[].movie.title'
+examples/client.php query 'query T($id: GraphQLTheaterGlobalId) { viewer { theater(id: $id) { name } } }' '{"id": "VGhlYXRlcjpQNDgzNw=="}'
+```
+
+A script without arguments lists its commands, with their arguments and default values.
+Dates are anything `DateTimeImmutable` reads (`today`, `+6 days`, `2026-12-24`),
+and `''` passes null to a nullable argument: `examples/theaters.php circuit-search Pathe '' 5` searches every country.
+
 ## Authentication
 
 The client logs in with `POST /login` on the first request, and sends the JWT it gets as a bearer token.
