@@ -1,4 +1,4 @@
-fragment BoliveTicketMetrics on BoliveStatsMetricsTicket {
+fragment TicketMetrics on BoliveStatsMetricsTicket {
   local {
     value
     amount {

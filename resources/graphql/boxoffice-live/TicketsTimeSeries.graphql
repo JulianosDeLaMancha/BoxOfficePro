@@ -8,7 +8,7 @@ query TicketsTimeSeries($start: String!, $end: String!, $ticketTarget: BoliveSta
             ... on BoliveStatsMovie {
               forecastMultiplier
               stats {
-                ...BoliveTicketMetrics
+                ...TicketMetrics
               }
             }
           }

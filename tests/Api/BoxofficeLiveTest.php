@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Xylis\BoxOfficePro\Tests\Api;
 
 use PHPUnit\Framework\TestCase;
-use Xylis\BoxOfficePro\Api\BoliveFilters;
-use Xylis\BoxOfficePro\Api\BoliveStatsType;
-use Xylis\BoxOfficePro\Api\BoliveTicketTarget;
-use Xylis\BoxOfficePro\Api\BoliveTimeGranularity;
 use Xylis\BoxOfficePro\Api\BoxofficeLive;
+use Xylis\BoxOfficePro\Api\Filters;
+use Xylis\BoxOfficePro\Api\StatsType;
+use Xylis\BoxOfficePro\Api\TicketTarget;
+use Xylis\BoxOfficePro\Api\TimeGranularity;
 use Xylis\BoxOfficePro\Tests\MockApi;
 
 final class BoxofficeLiveTest extends TestCase
@@ -35,8 +35,8 @@ final class BoxofficeLiveTest extends TestCase
         $ranking = new BoxofficeLive(MockApi::client([MockApi::login(), $query]))->ranking(
             new \DateTimeImmutable('2026-12-09'),
             new \DateTimeImmutable('2026-12-10'),
-            BoliveTicketTarget::Sale,
-            new BoliveFilters(countryCodeList: ['FR'], theaterIdList: ['VGhlYXRlcjox'], audioVersion: 'VO'),
+            TicketTarget::Sale,
+            new Filters(countryCodeList: ['FR'], theaterIdList: ['VGhlYXRlcjox'], audioVersion: 'VO'),
             'fr_FR',
         );
 
@@ -57,7 +57,7 @@ final class BoxofficeLiveTest extends TestCase
         $query = MockApi::json(['data' => ['viewer' => ['bolive' => ['stats' => ['edges' => [], 'total' => ['ranges' => []]]]]]]);
 
         new BoxofficeLive(MockApi::client([MockApi::login(), $query]))
-            ->ticketsTimeSeries(new \DateTimeImmutable('2026-12-09'), new \DateTimeImmutable('2026-12-09'), BoliveStatsType::Theater, BoliveTimeGranularity::Hours);
+            ->ticketsTimeSeries(new \DateTimeImmutable('2026-12-09'), new \DateTimeImmutable('2026-12-09'), StatsType::Theater, TimeGranularity::Hours);
 
         self::assertSame(
             ['start' => '2026-12-09T03:00:00', 'end' => '2026-12-10T03:00:00', 'type' => 'THEATER', 'timeGranularity' => 'HOURS', 'ticketTarget' => 'SHOWTIME'],

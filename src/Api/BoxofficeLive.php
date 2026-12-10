@@ -27,7 +27,7 @@ final readonly class BoxofficeLive
      */
     public function liveShowtimeList(string $theaterId, string $movieId, \DateTimeInterface $from, \DateTimeInterface $to): ?array
     {
-        $data = Operation::run($this->client, 'bolive/LiveShowtimeList', [
+        $data = Operation::run($this->client, 'boxoffice-live/LiveShowtimeList', [
             'theaterId' => $theaterId,
             'movieId' => $movieId,
             ...self::cinemaDayRange($from, $to),
@@ -39,13 +39,13 @@ final readonly class BoxofficeLive
     /**
      * @return array<mixed>|null the `total` and the movies in `edges`, by ticket count
      */
-    public function ranking(\DateTimeInterface $from, \DateTimeInterface $to, BoliveTicketTarget $ticketTarget = BoliveTicketTarget::Showtime, ?BoliveFilters $filters = null, ?string $locale = null): ?array
+    public function ranking(\DateTimeInterface $from, \DateTimeInterface $to, TicketTarget $ticketTarget = TicketTarget::Showtime, ?Filters $filters = null, ?string $locale = null): ?array
     {
-        $data = Operation::run($this->client, 'bolive/Ranking', [
+        $data = Operation::run($this->client, 'boxoffice-live/Ranking', [
             ...self::cinemaDayRange($from, $to),
             'ticketTarget' => $ticketTarget->value,
             'locale' => $locale,
-            ...($filters ?? new BoliveFilters())->toVariables(),
+            ...($filters ?? new Filters())->toVariables(),
         ]);
 
         return Operation::objectAt($data, 'viewer', 'bolive', 'stats');
@@ -57,17 +57,17 @@ final readonly class BoxofficeLive
     public function ticketsTimeSeries(
         \DateTimeInterface $from,
         \DateTimeInterface $to,
-        BoliveStatsType $type = BoliveStatsType::Movie,
-        BoliveTimeGranularity $timeGranularity = BoliveTimeGranularity::Days,
-        BoliveTicketTarget $ticketTarget = BoliveTicketTarget::Showtime,
-        ?BoliveFilters $filters = null,
+        StatsType $type = StatsType::Movie,
+        TimeGranularity $timeGranularity = TimeGranularity::Days,
+        TicketTarget $ticketTarget = TicketTarget::Showtime,
+        ?Filters $filters = null,
     ): ?array {
-        $data = Operation::run($this->client, 'bolive/TicketsTimeSeries', [
+        $data = Operation::run($this->client, 'boxoffice-live/TicketsTimeSeries', [
             ...self::cinemaDayRange($from, $to),
             'type' => $type->value,
             'timeGranularity' => $timeGranularity->value,
             'ticketTarget' => $ticketTarget->value,
-            ...($filters ?? new BoliveFilters())->toVariables(),
+            ...($filters ?? new Filters())->toVariables(),
         ]);
 
         return Operation::objectAt($data, 'viewer', 'bolive', 'stats');
@@ -78,15 +78,15 @@ final readonly class BoxofficeLive
      *
      * @return array<mixed>|null the `fullCount` and the movies in `edges`, by ticket count
      */
-    public function ongoingMovieList(\DateTimeInterface $from, \DateTimeInterface $to, string $countryCode, ?string $locale = null, int $first = 20, BoliveTicketTarget $ticketTarget = BoliveTicketTarget::Showtime, ?BoliveFilters $filters = null): ?array
+    public function ongoingMovieList(\DateTimeInterface $from, \DateTimeInterface $to, string $countryCode, ?string $locale = null, int $first = 20, TicketTarget $ticketTarget = TicketTarget::Showtime, ?Filters $filters = null): ?array
     {
-        $data = Operation::run($this->client, 'bolive/OngoingMovieList', [
+        $data = Operation::run($this->client, 'boxoffice-live/OngoingMovieList', [
             ...self::cinemaDayRange($from, $to),
             'countryCode' => strtolower($countryCode),
             'locale' => $locale,
             'first' => $first,
             'ticketTarget' => $ticketTarget->value,
-            ...($filters ?? new BoliveFilters())->toVariables(),
+            ...($filters ?? new Filters())->toVariables(),
         ]);
 
         return Operation::objectAt($data, 'viewer', 'bolive', 'stats');

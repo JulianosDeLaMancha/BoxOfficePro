@@ -7,7 +7,7 @@ namespace Xylis\BoxOfficePro\Api;
 /**
  * Optional filters shared by the Boxoffice Live statistics.
  */
-final readonly class BoliveFilters
+final readonly class Filters
 {
     /**
      * @param list<string>|null $circuitIdList

@@ -32,7 +32,7 @@ query OngoingMovieList($start: String!, $end: String!, $ticketTarget: BoliveStat
               topShowtimeSlots
               forecastMultiplier
               stats {
-                ...BoliveTicketMetrics
+                ...TicketMetrics
               }
             }
           }

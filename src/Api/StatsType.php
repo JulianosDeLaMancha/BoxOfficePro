@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Xylis\BoxOfficePro\Api;
 
-enum BoliveStatsType: string
+enum StatsType: string
 {
     case Movie = 'MOVIE';
     case Theater = 'THEATER';
